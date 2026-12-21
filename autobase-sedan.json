@@ -1,0 +1,2839 @@
+{
+  "app": "AutoBase 3D",
+  "vehicle": "Sedan",
+  "archetype": "Sedan",
+  "base_trim_normalised": true,
+  "coordinate_system": "ISO 8855, millimetres. Origin on the front-axle centreline at ground level. +X forward, +Y left, +Z up.",
+  "dimensions_mm": {
+    "length": 4690,
+    "width": 1820,
+    "height": 1445,
+    "wheelbase": 2700,
+    "track": 1560,
+    "ground_clearance": 140,
+    "front_overhang": 930,
+    "rear_overhang": 1060
+  },
+  "derived": {
+    "wheelbase_to_length": 0.5757000000000001,
+    "track_to_width": 0.8571,
+    "static_front_weight_share": 0.59,
+    "cg_behind_front_axle_mm": 1107,
+    "cg_height_mm": 532,
+    "static_stability_factor": 1.47,
+    "front_crush_space_mm": 738,
+    "rear_crush_space_mm": 790,
+    "a_pillar_rake_deg": 33,
+    "note": "Geometric estimates for study use. Not a crash or FEA result."
+  },
+  "build_steps": [
+    {
+      "step": 1,
+      "name": "Define wheelbase & track grid",
+      "parts": [
+        "datum",
+        "axle-f",
+        "axle-r",
+        "centerline",
+        "wheel-fL",
+        "hp-hub-fL",
+        "wheel-fR",
+        "hp-hub-fR",
+        "wheel-rL",
+        "hp-hub-rL",
+        "wheel-rR",
+        "hp-hub-rR"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Place floor pan & rocker sills",
+      "parts": [
+        "floorpan",
+        "sill-L",
+        "sill-R",
+        "xm-1",
+        "xm-2",
+        "xm-3"
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Add firewall, pillars & roof rails",
+      "parts": [
+        "firewall",
+        "pillar-a-L",
+        "pillar-b-L",
+        "pillar-c-L",
+        "roofrail-L",
+        "pillar-a-R",
+        "pillar-b-R",
+        "pillar-c-R",
+        "roofrail-R",
+        "header-f",
+        "header-r"
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Attach crash structures & subframes",
+      "parts": [
+        "rail-f-L",
+        "rail-r-L",
+        "rail-f-R",
+        "rail-r-R",
+        "bumper-f",
+        "bumper-r",
+        "crumple-f",
+        "crumple-r",
+        "sib-f-L",
+        "sib-r-L",
+        "sib-f-R",
+        "sib-r-R",
+        "subframe-f",
+        "subframe-fx",
+        "subframe-r",
+        "hp-sfm-f1L",
+        "hp-sfm-f2L",
+        "hp-sfm-r1L",
+        "hp-sfm-r2L",
+        "strut-f-L",
+        "hp-top-fL",
+        "strut-r-L",
+        "hp-top-rL",
+        "arm-f-L",
+        "hp-lca-fL",
+        "hp-lca-aL",
+        "arm-rl-L",
+        "arm-rt-L",
+        "hp-rlk-lL",
+        "hp-rlk-tL",
+        "hp-sfm-f1R",
+        "hp-sfm-f2R",
+        "hp-sfm-r1R",
+        "hp-sfm-r2R",
+        "strut-f-R",
+        "hp-top-fR",
+        "strut-r-R",
+        "hp-top-rR",
+        "arm-f-R",
+        "hp-lca-fR",
+        "hp-lca-aR",
+        "arm-rl-R",
+        "arm-rt-R",
+        "hp-rlk-lR",
+        "hp-rlk-tR",
+        "engine",
+        "trans",
+        "tunnel",
+        "hp-eng-L",
+        "hp-eng-R",
+        "hp-eng-tq",
+        "hp-tmount",
+        "shaft-f-L",
+        "shaft-f-R"
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Align outer panels & door cutouts",
+      "parts": [
+        "shell-lower",
+        "shell-cabin",
+        "arch-fL",
+        "arch-fR",
+        "arch-rL",
+        "arch-rR",
+        "door-f-L",
+        "door-r-L",
+        "glass-side-L",
+        "door-f-R",
+        "door-r-R",
+        "glass-side-R",
+        "glass-wind",
+        "glass-rear",
+        "hood-panel",
+        "trunk-lid"
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "datum",
+      "name": "Wheelbase & track grid",
+      "layer": "ref",
+      "step": 1,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          0,
+          780,
+          0
+        ],
+        [
+          0,
+          -780,
+          0
+        ],
+        [
+          -2700,
+          -780,
+          0
+        ],
+        [
+          -2700,
+          780,
+          0
+        ],
+        [
+          0,
+          780,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "axle-f",
+      "name": "Front axle line",
+      "layer": "ref",
+      "step": 1,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          0,
+          780,
+          320
+        ],
+        [
+          0,
+          -780,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "axle-r",
+      "name": "Rear axle line",
+      "layer": "ref",
+      "step": 1,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -2700,
+          780,
+          320
+        ],
+        [
+          -2700,
+          -780,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "centerline",
+      "name": "Vehicle centreline",
+      "layer": "ref",
+      "step": 1,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          1180,
+          0,
+          0
+        ],
+        [
+          -4010,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wheel-fL",
+      "name": "Front left wheel",
+      "layer": "ref",
+      "step": 1,
+      "type": "wheel",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        0,
+        780,
+        320
+      ],
+      "radius": 320,
+      "width": 215
+    },
+    {
+      "id": "hp-hub-fL",
+      "name": "Front left hub",
+      "layer": "ref",
+      "step": 1,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        0,
+        720,
+        320
+      ],
+      "radius": 32
+    },
+    {
+      "id": "wheel-fR",
+      "name": "Front right wheel",
+      "layer": "ref",
+      "step": 1,
+      "type": "wheel",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        0,
+        -780,
+        320
+      ],
+      "radius": 320,
+      "width": 215
+    },
+    {
+      "id": "hp-hub-fR",
+      "name": "Front right hub",
+      "layer": "ref",
+      "step": 1,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        0,
+        -720,
+        320
+      ],
+      "radius": 32
+    },
+    {
+      "id": "wheel-rL",
+      "name": "Rear left wheel",
+      "layer": "ref",
+      "step": 1,
+      "type": "wheel",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -2700,
+        780,
+        320
+      ],
+      "radius": 320,
+      "width": 215
+    },
+    {
+      "id": "hp-hub-rL",
+      "name": "Rear left hub",
+      "layer": "ref",
+      "step": 1,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2700,
+        720,
+        320
+      ],
+      "radius": 32
+    },
+    {
+      "id": "wheel-rR",
+      "name": "Rear right wheel",
+      "layer": "ref",
+      "step": 1,
+      "type": "wheel",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -2700,
+        -780,
+        320
+      ],
+      "radius": 320,
+      "width": 215
+    },
+    {
+      "id": "hp-hub-rR",
+      "name": "Rear right hub",
+      "layer": "ref",
+      "step": 1,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2700,
+        -720,
+        320
+      ],
+      "radius": 32
+    },
+    {
+      "id": "floorpan",
+      "name": "Floor pan",
+      "layer": "biw",
+      "step": 2,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -1694,
+        0,
+        250
+      ],
+      "size": [
+        3472,
+        1347,
+        40
+      ]
+    },
+    {
+      "id": "sill-L",
+      "name": "Rocker sill L",
+      "layer": "biw",
+      "step": 2,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -1379,
+        830,
+        240
+      ],
+      "size": [
+        2842,
+        110,
+        150
+      ]
+    },
+    {
+      "id": "sill-R",
+      "name": "Rocker sill R",
+      "layer": "biw",
+      "step": 2,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -1379,
+        -830,
+        240
+      ],
+      "size": [
+        2842,
+        110,
+        150
+      ]
+    },
+    {
+      "id": "xm-1",
+      "name": "Floor cross-member 1",
+      "layer": "biw",
+      "step": 2,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -208,
+        0,
+        210
+      ],
+      "size": [
+        90,
+        1274,
+        70
+      ]
+    },
+    {
+      "id": "xm-2",
+      "name": "Floor cross-member 2",
+      "layer": "biw",
+      "step": 2,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -1350,
+        0,
+        210
+      ],
+      "size": [
+        90,
+        1274,
+        70
+      ]
+    },
+    {
+      "id": "xm-3",
+      "name": "Floor cross-member 3",
+      "layer": "biw",
+      "step": 2,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -2620,
+        0,
+        210
+      ],
+      "size": [
+        90,
+        1274,
+        70
+      ]
+    },
+    {
+      "id": "firewall",
+      "name": "Firewall",
+      "layer": "biw",
+      "step": 3,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        42,
+        0,
+        550
+      ],
+      "size": [
+        40,
+        1310,
+        600
+      ]
+    },
+    {
+      "id": "pillar-a-L",
+      "name": "A pillar L",
+      "layer": "biw",
+      "step": 3,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -98,
+        746,
+        841
+      ],
+      "b": [
+        -876,
+        619,
+        1395
+      ],
+      "radius": 30
+    },
+    {
+      "id": "pillar-b-L",
+      "name": "B pillar L",
+      "layer": "biw",
+      "step": 3,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -1450,
+        800,
+        290
+      ],
+      "b": [
+        -1450,
+        619,
+        1395
+      ],
+      "radius": 30
+    },
+    {
+      "id": "pillar-c-L",
+      "name": "C pillar L",
+      "layer": "biw",
+      "step": 3,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -2775,
+        728,
+        954
+      ],
+      "b": [
+        -2072,
+        619,
+        1395
+      ],
+      "radius": 30
+    },
+    {
+      "id": "roofrail-L",
+      "name": "Roof rail L",
+      "layer": "biw",
+      "step": 3,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          -876,
+          619,
+          1395
+        ],
+        [
+          -2072,
+          619,
+          1395
+        ]
+      ]
+    },
+    {
+      "id": "pillar-a-R",
+      "name": "A pillar R",
+      "layer": "biw",
+      "step": 3,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -98,
+        -746,
+        841
+      ],
+      "b": [
+        -876,
+        -619,
+        1395
+      ],
+      "radius": 30
+    },
+    {
+      "id": "pillar-b-R",
+      "name": "B pillar R",
+      "layer": "biw",
+      "step": 3,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -1450,
+        -800,
+        290
+      ],
+      "b": [
+        -1450,
+        -619,
+        1395
+      ],
+      "radius": 30
+    },
+    {
+      "id": "pillar-c-R",
+      "name": "C pillar R",
+      "layer": "biw",
+      "step": 3,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -2775,
+        -728,
+        954
+      ],
+      "b": [
+        -2072,
+        -619,
+        1395
+      ],
+      "radius": 30
+    },
+    {
+      "id": "roofrail-R",
+      "name": "Roof rail R",
+      "layer": "biw",
+      "step": 3,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          -876,
+          -619,
+          1395
+        ],
+        [
+          -2072,
+          -619,
+          1395
+        ]
+      ]
+    },
+    {
+      "id": "header-f",
+      "name": "Front roof header",
+      "layer": "biw",
+      "step": 3,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          -876,
+          619,
+          1395
+        ],
+        [
+          -876,
+          -619,
+          1395
+        ]
+      ]
+    },
+    {
+      "id": "header-r",
+      "name": "Rear roof header",
+      "layer": "biw",
+      "step": 3,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          -2072,
+          619,
+          1395
+        ],
+        [
+          -2072,
+          -619,
+          1395
+        ]
+      ]
+    },
+    {
+      "id": "rail-f-L",
+      "name": "Front crush rail L",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 48,
+      "points": [
+        [
+          820,
+          400,
+          390
+        ],
+        [
+          42,
+          400,
+          390
+        ]
+      ]
+    },
+    {
+      "id": "rail-r-L",
+      "name": "Rear crush rail L",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 48,
+      "points": [
+        [
+          -3650,
+          400,
+          390
+        ],
+        [
+          -2820,
+          400,
+          390
+        ]
+      ]
+    },
+    {
+      "id": "rail-f-R",
+      "name": "Front crush rail R",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 48,
+      "points": [
+        [
+          820,
+          -400,
+          390
+        ],
+        [
+          42,
+          -400,
+          390
+        ]
+      ]
+    },
+    {
+      "id": "rail-r-R",
+      "name": "Rear crush rail R",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 48,
+      "points": [
+        [
+          -3650,
+          -400,
+          390
+        ],
+        [
+          -2820,
+          -400,
+          390
+        ]
+      ]
+    },
+    {
+      "id": "bumper-f",
+      "name": "Front bumper beam",
+      "layer": "biw",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        860,
+        0,
+        440
+      ],
+      "size": [
+        70,
+        1529,
+        120
+      ]
+    },
+    {
+      "id": "bumper-r",
+      "name": "Rear bumper beam",
+      "layer": "biw",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -3690,
+        0,
+        440
+      ],
+      "size": [
+        70,
+        1529,
+        120
+      ]
+    },
+    {
+      "id": "crumple-f",
+      "name": "Front crumple zone",
+      "layer": "biw",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": true,
+      "center": [
+        411,
+        0,
+        430
+      ],
+      "size": [
+        738,
+        1092,
+        330
+      ]
+    },
+    {
+      "id": "crumple-r",
+      "name": "Rear crumple zone",
+      "layer": "biw",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": true,
+      "center": [
+        -3215,
+        0,
+        430
+      ],
+      "size": [
+        790,
+        1092,
+        300
+      ]
+    },
+    {
+      "id": "sib-f-L",
+      "name": "Front door impact beam L",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 24,
+      "points": [
+        [
+          -324,
+          815,
+          657
+        ],
+        [
+          -1445,
+          815,
+          657
+        ]
+      ]
+    },
+    {
+      "id": "sib-r-L",
+      "name": "Rear door impact beam L",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 24,
+      "points": [
+        [
+          -1535,
+          815,
+          657
+        ],
+        [
+          -2376,
+          815,
+          657
+        ]
+      ]
+    },
+    {
+      "id": "sib-f-R",
+      "name": "Front door impact beam R",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 24,
+      "points": [
+        [
+          -324,
+          -815,
+          657
+        ],
+        [
+          -1445,
+          -815,
+          657
+        ]
+      ]
+    },
+    {
+      "id": "sib-r-R",
+      "name": "Rear door impact beam R",
+      "layer": "biw",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 24,
+      "points": [
+        [
+          -1535,
+          -815,
+          657
+        ],
+        [
+          -2376,
+          -815,
+          657
+        ]
+      ]
+    },
+    {
+      "id": "subframe-f",
+      "name": "Front subframe",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          380,
+          590,
+          190
+        ],
+        [
+          380,
+          -590,
+          190
+        ],
+        [
+          -320,
+          -590,
+          190
+        ],
+        [
+          -320,
+          590,
+          190
+        ],
+        [
+          380,
+          590,
+          190
+        ]
+      ]
+    },
+    {
+      "id": "subframe-fx",
+      "name": "Front subframe cross bar",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          30,
+          590,
+          190
+        ],
+        [
+          30,
+          -590,
+          190
+        ]
+      ]
+    },
+    {
+      "id": "subframe-r",
+      "name": "Rear subframe",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 26,
+      "points": [
+        [
+          -2370,
+          560,
+          190
+        ],
+        [
+          -2370,
+          -560,
+          190
+        ],
+        [
+          -3000,
+          -560,
+          190
+        ],
+        [
+          -3000,
+          560,
+          190
+        ],
+        [
+          -2370,
+          560,
+          190
+        ]
+      ]
+    },
+    {
+      "id": "hp-sfm-f1L",
+      "name": "Front subframe mount fwd left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        380,
+        590,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-sfm-f2L",
+      "name": "Front subframe mount aft left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -320,
+        590,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-sfm-r1L",
+      "name": "Rear subframe mount fwd left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2370,
+        560,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-sfm-r2L",
+      "name": "Rear subframe mount aft left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -3000,
+        560,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "strut-f-L",
+      "name": "Front strut tower L",
+      "layer": "sub",
+      "step": 4,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        30,
+        630,
+        448
+      ],
+      "b": [
+        30,
+        630,
+        791
+      ],
+      "radius": 85
+    },
+    {
+      "id": "hp-top-fL",
+      "name": "Front strut top mount left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        30,
+        630,
+        791
+      ],
+      "radius": 34
+    },
+    {
+      "id": "strut-r-L",
+      "name": "Rear shock tower L",
+      "layer": "sub",
+      "step": 4,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -2700,
+        620,
+        448
+      ],
+      "b": [
+        -2700,
+        620,
+        723
+      ],
+      "radius": 80
+    },
+    {
+      "id": "hp-top-rL",
+      "name": "Rear shock top mount left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2700,
+        620,
+        723
+      ],
+      "radius": 34
+    },
+    {
+      "id": "arm-f-L",
+      "name": "Front lower control arm L",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 20,
+      "points": [
+        [
+          190,
+          380,
+          270
+        ],
+        [
+          0,
+          700,
+          280
+        ],
+        [
+          -170,
+          380,
+          270
+        ]
+      ]
+    },
+    {
+      "id": "hp-lca-fL",
+      "name": "Front LCA pivot fwd left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        190,
+        380,
+        270
+      ],
+      "radius": 28
+    },
+    {
+      "id": "hp-lca-aL",
+      "name": "Front LCA pivot aft left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -170,
+        380,
+        270
+      ],
+      "radius": 28
+    },
+    {
+      "id": "arm-rl-L",
+      "name": "Rear lateral link L",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 18,
+      "points": [
+        [
+          -2640,
+          360,
+          310
+        ],
+        [
+          -2700,
+          710,
+          290
+        ]
+      ]
+    },
+    {
+      "id": "arm-rt-L",
+      "name": "Rear trailing arm L",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 18,
+      "points": [
+        [
+          -2280,
+          480,
+          340
+        ],
+        [
+          -2700,
+          710,
+          290
+        ]
+      ]
+    },
+    {
+      "id": "hp-rlk-lL",
+      "name": "Rear lateral link pivot left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2640,
+        360,
+        310
+      ],
+      "radius": 26
+    },
+    {
+      "id": "hp-rlk-tL",
+      "name": "Rear trailing arm pivot left",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2280,
+        480,
+        340
+      ],
+      "radius": 26
+    },
+    {
+      "id": "hp-sfm-f1R",
+      "name": "Front subframe mount fwd right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        380,
+        -590,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-sfm-f2R",
+      "name": "Front subframe mount aft right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -320,
+        -590,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-sfm-r1R",
+      "name": "Rear subframe mount fwd right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2370,
+        -560,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-sfm-r2R",
+      "name": "Rear subframe mount aft right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -3000,
+        -560,
+        190
+      ],
+      "radius": 30
+    },
+    {
+      "id": "strut-f-R",
+      "name": "Front strut tower R",
+      "layer": "sub",
+      "step": 4,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        30,
+        -630,
+        448
+      ],
+      "b": [
+        30,
+        -630,
+        791
+      ],
+      "radius": 85
+    },
+    {
+      "id": "hp-top-fR",
+      "name": "Front strut top mount right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        30,
+        -630,
+        791
+      ],
+      "radius": 34
+    },
+    {
+      "id": "strut-r-R",
+      "name": "Rear shock tower R",
+      "layer": "sub",
+      "step": 4,
+      "type": "cyl",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "a": [
+        -2700,
+        -620,
+        448
+      ],
+      "b": [
+        -2700,
+        -620,
+        723
+      ],
+      "radius": 80
+    },
+    {
+      "id": "hp-top-rR",
+      "name": "Rear shock top mount right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2700,
+        -620,
+        723
+      ],
+      "radius": 34
+    },
+    {
+      "id": "arm-f-R",
+      "name": "Front lower control arm R",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 20,
+      "points": [
+        [
+          190,
+          -380,
+          270
+        ],
+        [
+          0,
+          -700,
+          280
+        ],
+        [
+          -170,
+          -380,
+          270
+        ]
+      ]
+    },
+    {
+      "id": "hp-lca-fR",
+      "name": "Front LCA pivot fwd right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        190,
+        -380,
+        270
+      ],
+      "radius": 28
+    },
+    {
+      "id": "hp-lca-aR",
+      "name": "Front LCA pivot aft right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -170,
+        -380,
+        270
+      ],
+      "radius": 28
+    },
+    {
+      "id": "arm-rl-R",
+      "name": "Rear lateral link R",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 18,
+      "points": [
+        [
+          -2640,
+          -360,
+          310
+        ],
+        [
+          -2700,
+          -710,
+          290
+        ]
+      ]
+    },
+    {
+      "id": "arm-rt-R",
+      "name": "Rear trailing arm R",
+      "layer": "sub",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 18,
+      "points": [
+        [
+          -2280,
+          -480,
+          340
+        ],
+        [
+          -2700,
+          -710,
+          290
+        ]
+      ]
+    },
+    {
+      "id": "hp-rlk-lR",
+      "name": "Rear lateral link pivot right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2640,
+        -360,
+        310
+      ],
+      "radius": 26
+    },
+    {
+      "id": "hp-rlk-tR",
+      "name": "Rear trailing arm pivot right",
+      "layer": "sub",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -2280,
+        -480,
+        340
+      ],
+      "radius": 26
+    },
+    {
+      "id": "engine",
+      "name": "Engine bay volume",
+      "layer": "pt",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        372,
+        0,
+        470
+      ],
+      "size": [
+        620,
+        560,
+        500
+      ]
+    },
+    {
+      "id": "trans",
+      "name": "Transmission",
+      "layer": "pt",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -208,
+        0,
+        440
+      ],
+      "size": [
+        520,
+        380,
+        380
+      ]
+    },
+    {
+      "id": "tunnel",
+      "name": "Transmission tunnel",
+      "layer": "pt",
+      "step": 4,
+      "type": "box",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "center": [
+        -826,
+        0,
+        390
+      ],
+      "size": [
+        1696,
+        340,
+        260
+      ]
+    },
+    {
+      "id": "hp-eng-L",
+      "name": "Engine mount left",
+      "layer": "pt",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        372,
+        330,
+        330
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-eng-R",
+      "name": "Engine mount right",
+      "layer": "pt",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        372,
+        -330,
+        330
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-eng-tq",
+      "name": "Engine torque-rod mount",
+      "layer": "pt",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        642,
+        0,
+        440
+      ],
+      "radius": 30
+    },
+    {
+      "id": "hp-tmount",
+      "name": "Transmission mount",
+      "layer": "pt",
+      "step": 4,
+      "type": "sphere",
+      "hardpoint": true,
+      "load_bearing_zone": false,
+      "center": [
+        -378,
+        0,
+        270
+      ],
+      "radius": 30
+    },
+    {
+      "id": "shaft-f-L",
+      "name": "Front half-shaft L",
+      "layer": "pt",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 30,
+      "points": [
+        [
+          -20,
+          140,
+          330
+        ],
+        [
+          0,
+          710,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "shaft-f-R",
+      "name": "Front half-shaft R",
+      "layer": "pt",
+      "step": 4,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 30,
+      "points": [
+        [
+          -20,
+          -140,
+          330
+        ],
+        [
+          0,
+          -710,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "shell-lower",
+      "name": "Lower body shell",
+      "layer": "shell",
+      "step": 5,
+      "type": "profile",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "outline_xz": [
+        [
+          930,
+          220
+        ],
+        [
+          930,
+          636
+        ],
+        [
+          -78,
+          881
+        ],
+        [
+          -228,
+          983
+        ],
+        [
+          -2775,
+          983
+        ],
+        [
+          -2775,
+          954
+        ],
+        [
+          -3760,
+          896
+        ],
+        [
+          -3760,
+          220
+        ],
+        [
+          -3510,
+          140
+        ],
+        [
+          680,
+          140
+        ]
+      ],
+      "half_width_y": 905
+    },
+    {
+      "id": "shell-cabin",
+      "name": "Greenhouse shell",
+      "layer": "shell",
+      "step": 5,
+      "type": "profile",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "outline_xz": [
+        [
+          -228,
+          983
+        ],
+        [
+          -876,
+          1445
+        ],
+        [
+          -2072,
+          1445
+        ],
+        [
+          -2775,
+          983
+        ]
+      ],
+      "half_width_y": 701
+    },
+    {
+      "id": "arch-fL",
+      "name": "Front left wheel arch",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          375,
+          912,
+          320
+        ],
+        [
+          366,
+          912,
+          403
+        ],
+        [
+          338,
+          912,
+          483
+        ],
+        [
+          293,
+          912,
+          554
+        ],
+        [
+          234,
+          912,
+          613
+        ],
+        [
+          163,
+          912,
+          658
+        ],
+        [
+          83,
+          912,
+          686
+        ],
+        [
+          0,
+          912,
+          695
+        ],
+        [
+          -83,
+          912,
+          686
+        ],
+        [
+          -163,
+          912,
+          658
+        ],
+        [
+          -234,
+          912,
+          613
+        ],
+        [
+          -293,
+          912,
+          554
+        ],
+        [
+          -338,
+          912,
+          483
+        ],
+        [
+          -366,
+          912,
+          403
+        ],
+        [
+          -375,
+          912,
+          320
+        ],
+        [
+          -366,
+          912,
+          237
+        ],
+        [
+          -338,
+          912,
+          157
+        ],
+        [
+          -293,
+          912,
+          86
+        ],
+        [
+          -234,
+          912,
+          27
+        ],
+        [
+          -163,
+          912,
+          -18
+        ],
+        [
+          -83,
+          912,
+          -46
+        ],
+        [
+          0,
+          912,
+          -55
+        ],
+        [
+          83,
+          912,
+          -46
+        ],
+        [
+          163,
+          912,
+          -18
+        ],
+        [
+          234,
+          912,
+          27
+        ],
+        [
+          293,
+          912,
+          86
+        ],
+        [
+          338,
+          912,
+          157
+        ],
+        [
+          366,
+          912,
+          237
+        ],
+        [
+          375,
+          912,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "arch-fR",
+      "name": "Front right wheel arch",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          375,
+          -912,
+          320
+        ],
+        [
+          366,
+          -912,
+          403
+        ],
+        [
+          338,
+          -912,
+          483
+        ],
+        [
+          293,
+          -912,
+          554
+        ],
+        [
+          234,
+          -912,
+          613
+        ],
+        [
+          163,
+          -912,
+          658
+        ],
+        [
+          83,
+          -912,
+          686
+        ],
+        [
+          0,
+          -912,
+          695
+        ],
+        [
+          -83,
+          -912,
+          686
+        ],
+        [
+          -163,
+          -912,
+          658
+        ],
+        [
+          -234,
+          -912,
+          613
+        ],
+        [
+          -293,
+          -912,
+          554
+        ],
+        [
+          -338,
+          -912,
+          483
+        ],
+        [
+          -366,
+          -912,
+          403
+        ],
+        [
+          -375,
+          -912,
+          320
+        ],
+        [
+          -366,
+          -912,
+          237
+        ],
+        [
+          -338,
+          -912,
+          157
+        ],
+        [
+          -293,
+          -912,
+          86
+        ],
+        [
+          -234,
+          -912,
+          27
+        ],
+        [
+          -163,
+          -912,
+          -18
+        ],
+        [
+          -83,
+          -912,
+          -46
+        ],
+        [
+          0,
+          -912,
+          -55
+        ],
+        [
+          83,
+          -912,
+          -46
+        ],
+        [
+          163,
+          -912,
+          -18
+        ],
+        [
+          234,
+          -912,
+          27
+        ],
+        [
+          293,
+          -912,
+          86
+        ],
+        [
+          338,
+          -912,
+          157
+        ],
+        [
+          366,
+          -912,
+          237
+        ],
+        [
+          375,
+          -912,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "arch-rL",
+      "name": "Rear left wheel arch",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -2325,
+          912,
+          320
+        ],
+        [
+          -2334,
+          912,
+          403
+        ],
+        [
+          -2362,
+          912,
+          483
+        ],
+        [
+          -2407,
+          912,
+          554
+        ],
+        [
+          -2466,
+          912,
+          613
+        ],
+        [
+          -2537,
+          912,
+          658
+        ],
+        [
+          -2617,
+          912,
+          686
+        ],
+        [
+          -2700,
+          912,
+          695
+        ],
+        [
+          -2783,
+          912,
+          686
+        ],
+        [
+          -2863,
+          912,
+          658
+        ],
+        [
+          -2934,
+          912,
+          613
+        ],
+        [
+          -2993,
+          912,
+          554
+        ],
+        [
+          -3038,
+          912,
+          483
+        ],
+        [
+          -3066,
+          912,
+          403
+        ],
+        [
+          -3075,
+          912,
+          320
+        ],
+        [
+          -3066,
+          912,
+          237
+        ],
+        [
+          -3038,
+          912,
+          157
+        ],
+        [
+          -2993,
+          912,
+          86
+        ],
+        [
+          -2934,
+          912,
+          27
+        ],
+        [
+          -2863,
+          912,
+          -18
+        ],
+        [
+          -2783,
+          912,
+          -46
+        ],
+        [
+          -2700,
+          912,
+          -55
+        ],
+        [
+          -2617,
+          912,
+          -46
+        ],
+        [
+          -2537,
+          912,
+          -18
+        ],
+        [
+          -2466,
+          912,
+          27
+        ],
+        [
+          -2407,
+          912,
+          86
+        ],
+        [
+          -2362,
+          912,
+          157
+        ],
+        [
+          -2334,
+          912,
+          237
+        ],
+        [
+          -2325,
+          912,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "arch-rR",
+      "name": "Rear right wheel arch",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -2325,
+          -912,
+          320
+        ],
+        [
+          -2334,
+          -912,
+          403
+        ],
+        [
+          -2362,
+          -912,
+          483
+        ],
+        [
+          -2407,
+          -912,
+          554
+        ],
+        [
+          -2466,
+          -912,
+          613
+        ],
+        [
+          -2537,
+          -912,
+          658
+        ],
+        [
+          -2617,
+          -912,
+          686
+        ],
+        [
+          -2700,
+          -912,
+          695
+        ],
+        [
+          -2783,
+          -912,
+          686
+        ],
+        [
+          -2863,
+          -912,
+          658
+        ],
+        [
+          -2934,
+          -912,
+          613
+        ],
+        [
+          -2993,
+          -912,
+          554
+        ],
+        [
+          -3038,
+          -912,
+          483
+        ],
+        [
+          -3066,
+          -912,
+          403
+        ],
+        [
+          -3075,
+          -912,
+          320
+        ],
+        [
+          -3066,
+          -912,
+          237
+        ],
+        [
+          -3038,
+          -912,
+          157
+        ],
+        [
+          -2993,
+          -912,
+          86
+        ],
+        [
+          -2934,
+          -912,
+          27
+        ],
+        [
+          -2863,
+          -912,
+          -18
+        ],
+        [
+          -2783,
+          -912,
+          -46
+        ],
+        [
+          -2700,
+          -912,
+          -55
+        ],
+        [
+          -2617,
+          -912,
+          -46
+        ],
+        [
+          -2537,
+          -912,
+          -18
+        ],
+        [
+          -2466,
+          -912,
+          27
+        ],
+        [
+          -2407,
+          -912,
+          86
+        ],
+        [
+          -2362,
+          -912,
+          157
+        ],
+        [
+          -2334,
+          -912,
+          237
+        ],
+        [
+          -2325,
+          -912,
+          320
+        ]
+      ]
+    },
+    {
+      "id": "door-f-L",
+      "name": "Front door cutout L",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -384,
+          912,
+          330
+        ],
+        [
+          -1405,
+          912,
+          330
+        ],
+        [
+          -1405,
+          912,
+          983
+        ],
+        [
+          -384,
+          912,
+          983
+        ],
+        [
+          -384,
+          912,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "door-r-L",
+      "name": "Rear door cutout L",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -1495,
+          912,
+          330
+        ],
+        [
+          -2316,
+          912,
+          330
+        ],
+        [
+          -2316,
+          912,
+          983
+        ],
+        [
+          -1495,
+          912,
+          983
+        ],
+        [
+          -1495,
+          912,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "glass-side-L",
+      "name": "Side glass L",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -168,
+          704,
+          1008
+        ],
+        [
+          -886,
+          704,
+          1375
+        ],
+        [
+          -2062,
+          704,
+          1375
+        ],
+        [
+          -2725,
+          704,
+          1008
+        ],
+        [
+          -168,
+          704,
+          1008
+        ]
+      ]
+    },
+    {
+      "id": "door-f-R",
+      "name": "Front door cutout R",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -384,
+          -912,
+          330
+        ],
+        [
+          -1405,
+          -912,
+          330
+        ],
+        [
+          -1405,
+          -912,
+          983
+        ],
+        [
+          -384,
+          -912,
+          983
+        ],
+        [
+          -384,
+          -912,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "door-r-R",
+      "name": "Rear door cutout R",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -1495,
+          -912,
+          330
+        ],
+        [
+          -2316,
+          -912,
+          330
+        ],
+        [
+          -2316,
+          -912,
+          983
+        ],
+        [
+          -1495,
+          -912,
+          983
+        ],
+        [
+          -1495,
+          -912,
+          330
+        ]
+      ]
+    },
+    {
+      "id": "glass-side-R",
+      "name": "Side glass R",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -168,
+          -704,
+          1008
+        ],
+        [
+          -886,
+          -704,
+          1375
+        ],
+        [
+          -2062,
+          -704,
+          1375
+        ],
+        [
+          -2725,
+          -704,
+          1008
+        ],
+        [
+          -168,
+          -704,
+          1008
+        ]
+      ]
+    },
+    {
+      "id": "glass-wind",
+      "name": "Windshield",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -218,
+          673,
+          993
+        ],
+        [
+          -218,
+          -673,
+          993
+        ],
+        [
+          -846,
+          -564,
+          1375
+        ],
+        [
+          -846,
+          564,
+          1375
+        ],
+        [
+          -218,
+          673,
+          993
+        ]
+      ]
+    },
+    {
+      "id": "glass-rear",
+      "name": "Rear glass",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -2745,
+          655,
+          969
+        ],
+        [
+          -2745,
+          -655,
+          969
+        ],
+        [
+          -2102,
+          -564,
+          1375
+        ],
+        [
+          -2102,
+          564,
+          1375
+        ],
+        [
+          -2745,
+          655,
+          969
+        ]
+      ]
+    },
+    {
+      "id": "hood-panel",
+      "name": "Hood panel",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          850,
+          728,
+          644
+        ],
+        [
+          -78,
+          728,
+          889
+        ],
+        [
+          -78,
+          -728,
+          889
+        ],
+        [
+          850,
+          -728,
+          644
+        ],
+        [
+          850,
+          728,
+          644
+        ]
+      ]
+    },
+    {
+      "id": "trunk-lid",
+      "name": "Deck lid",
+      "layer": "shell",
+      "step": 5,
+      "type": "line",
+      "hardpoint": false,
+      "load_bearing_zone": false,
+      "radius": 0,
+      "points": [
+        [
+          -2775,
+          728,
+          962
+        ],
+        [
+          -3700,
+          728,
+          904
+        ],
+        [
+          -3700,
+          -728,
+          904
+        ],
+        [
+          -2775,
+          -728,
+          962
+        ],
+        [
+          -2775,
+          728,
+          962
+        ]
+      ]
+    }
+  ]
+}
